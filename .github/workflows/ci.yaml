@@ -52,3 +52,31 @@ jobs:
         with:
           name: draftcraft-snap
           path: ${{ steps.build.outputs.snap }}
+
+  publish:
+    # Publish main-branch builds to the store's edge channel. Promotion to
+    # stable is a deliberate manual step (snapcraft release / web UI).
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [lint, test, snap]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check for store credentials
+        id: creds
+        run: echo "available=${{ secrets.STORE_LOGIN != '' }}" >> "$GITHUB_OUTPUT"
+      - name: Download the snap artifact
+        if: steps.creds.outputs.available == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: draftcraft-snap
+      - name: Locate the snap file
+        if: steps.creds.outputs.available == 'true'
+        id: snap
+        run: echo "path=$(ls draftcraft_*.snap)" >> "$GITHUB_OUTPUT"
+      - name: Release to edge
+        if: steps.creds.outputs.available == 'true'
+        uses: snapcore/action-publish@v1
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.STORE_LOGIN }}
+        with:
+          snap: ${{ steps.snap.outputs.path }}
+          release: edge

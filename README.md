@@ -45,8 +45,15 @@ draftcraft detect              # show detected facts, confidence and evidence, w
 
 ## Install
 
-draftcraft ships as a strictly confined snap. Until it lands on the Snap
-Store, build and install it locally:
+draftcraft ships as a strictly confined snap:
+
+```bash
+sudo snap install draftcraft --edge
+```
+
+Every merge to main is built, smoke-tested and released to the edge
+channel by CI; stable releases are promoted manually. To build from
+source instead:
 
 ```bash
 snapcraft pack

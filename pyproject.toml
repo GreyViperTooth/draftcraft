@@ -39,6 +39,10 @@ dev = [
     "mypy>=1.10",
     "pytest>=8.0",
     "ruff>=0.6",
+    # Unconditional here (the runtime dependency carries a
+    # python_version < 3.11 marker) so mypy can resolve the 3.10
+    # fallback import when checking under any dev Python.
+    "tomli>=2.0",
 ]
 
 [tool.setuptools.packages.find]
