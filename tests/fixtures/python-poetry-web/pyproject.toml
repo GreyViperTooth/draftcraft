@@ -1,0 +1,16 @@
+[tool.poetry]
+name = "rockhopper"
+version = "0.5.1"
+description = "A tiny Flask web service"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+flask = "^3.0"
+gunicorn = "^22.0"
+
+[tool.poetry.scripts]
+rockhopper = "rockhopper.app:serve"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

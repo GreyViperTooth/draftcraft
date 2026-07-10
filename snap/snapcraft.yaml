@@ -1,0 +1,44 @@
+# This file started as draftcraft's own output ("draftcraft init" run on
+# this repository). Hand-tuning applied on top of the draft: a longer
+# description, license, explicit platforms, interface plugs, and a staged
+# Python runtime.
+name: draftcraft
+title: draftcraft
+version: '0.1.0'
+summary: Generate draft snapcraft.yaml files by inspecting your project
+contact: maanavanandkumar@gmail.com
+website: https://github.com/GreyViperTooth/draftcraft
+source-code: https://github.com/GreyViperTooth/draftcraft
+issues: https://github.com/GreyViperTooth/draftcraft/issues
+description: |
+  draftcraft inspects a project directory instead of handing you a static
+  template. It reads the project's own manifest (pyproject.toml,
+  package.json, go.mod, Cargo.toml), extracts name, version, entry points
+  and dependencies, maps known dependencies to the snap interfaces and
+  Ubuntu packages they imply, and writes a snapcraft.yaml that is already
+  mostly correct.
+
+  Every value in the generated file carries its confidence: facts read
+  from your project render as clean YAML, heuristic inferences are marked
+  'verify:', and placeholders you must fill in are marked 'TODO:'.
+license: GPL-3.0
+base: core24
+confinement: strict
+grade: stable
+
+platforms:
+  amd64:
+
+apps:
+  draftcraft:
+    command: bin/draftcraft
+    plugs:
+      - home             # read project manifests, write the generated file
+      - removable-media  # projects checked out on external drives
+
+parts:
+  draftcraft:
+    plugin: python
+    source: .
+    stage-packages:
+      - python3-venv  # guarantee a Python runtime inside the snap

@@ -1,0 +1,15 @@
+# Maps normalized dependency names, per ecosystem, to Ubuntu packages that
+# must be staged alongside the app at runtime. Package names target the
+# core24 (Ubuntu 24.04) archive. Inferences from this table are marked
+# "verify:" in the generated file - always confirm against the archive.
+python:
+  psycopg2: [libpq5]
+  mysqlclient: [libmysqlclient21]
+  lxml: [libxml2, libxslt1.1]
+  pycurl: [libcurl4t64]
+  pillow: [libjpeg-turbo8, libpng16-16t64]
+node:
+  canvas: [libcairo2, libpango-1.0-0, libjpeg-turbo8]
+  sharp: [libvips42t64]
+rust:
+  openssl: [libssl3t64]

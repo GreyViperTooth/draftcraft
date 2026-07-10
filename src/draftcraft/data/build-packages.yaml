@@ -1,0 +1,13 @@
+# Maps normalized dependency names, per ecosystem, to Ubuntu packages
+# required to *build* the dependency from source (headers, compilers,
+# pkg-config metadata). Package names target the core24 archive.
+python:
+  psycopg2: [libpq-dev]
+  mysqlclient: [default-libmysqlclient-dev, pkg-config]
+  lxml: [libxml2-dev, libxslt1-dev]
+  pycurl: [libcurl4-openssl-dev]
+  pillow: [libjpeg-dev, libpng-dev]
+node:
+  canvas: [libcairo2-dev, libpango1.0-dev, libjpeg-dev]
+rust:
+  openssl: [libssl-dev, pkg-config]

@@ -1,0 +1,7 @@
+[project]
+name = "shapeshifter"
+dynamic = ["version"]
+dependencies = []
+
+[tool.setuptools.dynamic]
+version = { attr = "shapeshifter.__version__" }

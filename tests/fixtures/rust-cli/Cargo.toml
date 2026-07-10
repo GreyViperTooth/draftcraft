@@ -1,0 +1,10 @@
+[package]
+name = "ferris_fetch"
+version = "0.4.2"
+description = "Fetch and pretty-print URLs"
+edition = "2021"
+
+[dependencies]
+reqwest = { version = "0.12", features = ["blocking"] }
+openssl = "0.10"
+clap = { version = "4", features = ["derive"] }

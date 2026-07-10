@@ -1,0 +1,15 @@
+{
+  "name": "pinger",
+  "version": "2.3.1",
+  "description": "Ping dashboards over HTTP",
+  "bin": {
+    "pinger": "./cli.js"
+  },
+  "dependencies": {
+    "express": "^4.19.0",
+    "axios": "^1.7.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0"
+  }
+}
