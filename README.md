@@ -49,7 +49,7 @@ draftcraft detect              # show detected facts, confidence and evidence, w
 sudo snap install draftcraft
 ```
 
-draftcraft is live on the [Snap Store](snapcraft.io/draftcraft)
+draftcraft is live on the [Snap Store](https://snapcraft.io/draftcraft/)
 
 
 Fittingly, [snap/snapcraft.yaml](snap/snapcraft.yaml) started life as
