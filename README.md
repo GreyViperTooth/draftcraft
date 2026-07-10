@@ -45,27 +45,17 @@ draftcraft detect              # show detected facts, confidence and evidence, w
 
 ## Install
 
-draftcraft ships as a strictly confined snap:
-
 ```bash
-sudo snap install draftcraft --edge
+sudo snap install draftcraft
 ```
 
-Every merge to main is built, smoke-tested and released to the edge
-channel by CI; stable releases are promoted manually. To build from
-source instead:
+draftcraft is live on the [Snap Store](snapcraft.io/draftcraft)
 
-```bash
-snapcraft pack
-sudo snap install --dangerous ./draftcraft_*.snap
-```
 
 Fittingly, [snap/snapcraft.yaml](snap/snapcraft.yaml) started life as
 draftcraft's own output — `draftcraft init` run on this repository — with
 hand-tuning on top (longer description, license, interface plugs, staged
-Python runtime). The delta between draft and final is exactly the gap the
-`verify:`/`TODO:` annotations exist to point at. CI builds the snap,
-installs it, and exercises the confined binary on every push.
+Python runtime).
 
 ## What it detects today
 
@@ -104,7 +94,6 @@ to parse cleanly through real snapcraft's project schema.
 
 ## Roadmap
 
-- Publication on the Snap Store
 - Growing the dependency knowledge base (contributions are data-only:
   edit the YAML under `src/draftcraft/data/`)
 - Build-testing generated files end-to-end with `snapcraft pack` in CI
